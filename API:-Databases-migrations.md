@@ -2,6 +2,8 @@
 
 Migrations are the recommended way to change the database schema, particularly once the database contains user data, when it may not be possible to drop the entire database and rebuild it from scratch.
 
+Migrations are run automatically whenever the API or the Geoprocessing service started/restarted. To prevent migrations from running on startup, see the main README.md (`API_RUN_MIGRATIONS_ON_STARTUP` and `GEOPROCESSING_RUN_MIGRATIONS_ON_STARTUP` env vars).
+
 TypeORM includes a [cli tool](https://github.com/typeorm/typeorm/blob/master/docs/using-cli.md), which however [cannot handle entity files written in TypeScript](https://github.com/typeorm/typeorm/blob/master/docs/using-cli.md#if-entities-files-are-in-typescript).
 
 A npm script is available in `marxan-api` and in `geoprocessing-service`  to run the TypeORM CLI tool:  
