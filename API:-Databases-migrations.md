@@ -26,7 +26,9 @@ Migration /opt/api/src/migrations/1584368092372-My--New-Migration.ts has been ge
 ```
 
 ## How to run the latest migration manually
-container_name: `marxan-api` or `marxan-geoprocessing`
+
+With `container_name` being `marxan-api` or `marxan-geoprocessing`:
+
 `docker exec -it <container_name> npm run typeorm migration:run`
 
 ## How to revert the latest migration manually
