@@ -4,10 +4,10 @@ Migrations are the recommended way to change the database schema, particularly o
 
 TypeORM includes a [cli tool](https://github.com/typeorm/typeorm/blob/master/docs/using-cli.md), which however [cannot handle entity files written in TypeScript](https://github.com/typeorm/typeorm/blob/master/docs/using-cli.md#if-entities-files-are-in-typescript).
 
-A npm script is available in `marxan-api` and in `geoprocessing-service`  to run the TypeORM CLI tool:
+A npm script is available in `marxan-api` and in `geoprocessing-service`  to run the TypeORM CLI tool:  
 `"typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js"`
 
-### Geoprocessing api:
+#### Geoprocessing api
 ```bash
 docker exec -it marxan-geoprocessing npm run typeorm migration:create -- -n My--New-Migration
 > mgis-api@1.5.0 typeorm /opt/mgis-api
@@ -15,7 +15,7 @@ docker exec -it marxan-geoprocessing npm run typeorm migration:create -- -n My--
 
 Migration /opt/geoprocessing/src/migrations/1584368092372-My--New-Migration.ts has been generated successfully.
 ```
-Marxan Api
+#### Marxan Api
 
 ```bash
 docker exec -it marxan-api npm run typeorm migration:create -- -n My--New-Migration
