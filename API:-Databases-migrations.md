@@ -9,33 +9,25 @@ TypeORM includes a [cli tool](https://github.com/typeorm/typeorm/blob/master/doc
 A npm script is available in `marxan-api` and in `geoprocessing-service`  to run the TypeORM CLI tool:  
 `"typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js"`
 
-#### Geoprocessing api
+#### Create migration file
+depending on the **conection** `default` or `geoprocessingDB`
 ```bash
-docker exec -it marxan-geoprocessing npm run typeorm migration:create -- -n My--New-Migration
+docker exec -it marxan-api npm run typeorm migration:create -- -n My--New-Migration -c "<connection>"
 > mgis-api@1.5.0 typeorm /opt/mgis-api
 > ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js "migration:create" "-n" "My--New-Migration"
 
-Migration /opt/geoprocessing/src/migrations/1584368092372-My--New-Migration.ts has been generated successfully.
-```
-#### Marxan Api
-
-```bash
-docker exec -it marxan-api npm run typeorm migration:create -- -n My--New-Migration
-> mgis-api@1.5.0 typeorm /opt/mgis-api
-> ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js "migration:create" "-n" "My--New-Migration"
-
-Migration /opt/api/src/migrations/1584368092372-My--New-Migration.ts has been generated successfully.
+Migration /opt/geoprocessing/src/migrations/<connection>/1584368092372-My--New-Migration.ts has been generated successfully.
 ```
 
 ## How to run the latest migration manually
 
-With `container_name` being `marxan-api` or `marxan-geoprocessing`:
+With `connection` being `default`(marxan-api-db) or `geoprocessingDB`:
 
-`docker exec -it <container_name> npm run typeorm migration:run`
+`docker exec -it marxan-api npm run typeorm migration:run -- -c "<connection>"`
 
 ## How to revert the latest migration manually
 
-`docker exec -it <container_name> npm run typeorm migration:revert`
+`docker exec -it <container_name> npm run typeorm migration:revert -- -c "<connection>"`
 
 ## How to make a database change that affects code
 
