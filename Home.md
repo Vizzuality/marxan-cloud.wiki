@@ -9,7 +9,7 @@ Project:
 * [Onboarding and offboarding](Onboarding-and-offboarding)
 
 Api:
-* [Databases migrations](API:-Databases-migrations)
+* [Databases migrations](https://github.com/Vizzuality/marxan-cloud/wiki/API:-Databases-migrations)
 * [Test instances](Test-API-instance)
 
 Data:
