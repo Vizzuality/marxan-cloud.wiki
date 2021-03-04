@@ -16,8 +16,10 @@ In order to restore the DB you can do:
 make restore-dumps
 ```
 
-And now that we have a full DB fresh and restored you can if you want, extract and generate new testing data:
-Requirements: `make notebooks`
+And now that we have a full DB fresh and restored you can if you want, extract and generate new testing data:  
+Requirements: `make notebooks` and a geometry defined in `api/test/fixtures/test-geometry.json`  
+This will generate data in `data/data/processed` later will parse it into insert sql commands and will move files to `api/test/fixtures`
+
 ```bash
 make generate-geo-test-data
 ```
