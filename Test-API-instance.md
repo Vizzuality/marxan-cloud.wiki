@@ -1,17 +1,14 @@
-A test API instance is running on a Vizzuality GCP compute instance. This is a temporary test instance - we will set this up properly on Azure.
+A dev API instance is running on an Azure VM instance.
 
-The instance is accessible [here](http://35.184.218.226:3030/) and is part of the Skydipper Gcloud project. For access you should contact project colleagues.
+The instance is accessible [here](https://marxan49.westeurope.cloudapp.azure.com/) and is part of the `Marxan-cloud-subscription` Azure subscription. For access please contact project colleagues.
 
-The test API instance's source is in `~ecornejo/Projects/marxan-cloud` and we run it via docker compose (`make start` from the project root) .
+The test API instance's source is in `/mnt/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
 
-The API service's port is exposed through the compute instance's firewall.
+Caddy is used as reverse proxy in front of the API service.
 
 To access from command-line:
 ```bash
-gcloud compute ssh ecornejo-machine-dont-delete --zone us-central1-a --project "skydipper-196010"
-
-# The project runs as a specific user
-sudo su - enrique_cornejo
+ssh azureuser@marxan49.westeurope.cloudapp.azure.com
 
 # We keep a tmux session open with the docker-compose client that is used to run this project
 # List tmux sessions - if they aren't named you may need to attach to one and check if it's the right one
@@ -24,3 +21,31 @@ tmux attach-session -t <session name/id> -d
 ```
 
 In order to deploy, use `git pull` to pull the latest changes.
+
+## VM setup notes
+
+* a large disk is mounted as `/mnt`
+
+From `/etc/fstab`:
+
+```
+/dev/disk/cloud/azure_resource-part1    /mnt    auto    defaults,nofail,comment=cloudconfig     0       2
+```
+
+* `apt install caddy`
+
+`/etc/caddy/Caddyfile` is very simple:
+
+```
+marxan49.westeurope.cloudapp.azure.com {
+  reverse_proxy localhost:3030
+}
+```
+
+* install Docker and Docker compose from docker.com (https://docs.docker.com/compose/install/)
+
+* stop Docker, then `mv /var/lib/docker /mnt/var-lib-docker && ln -s /mnt/var-lib-docker /var/lib/docker`, then restart Docker
+
+* `mkdir -p /mnt/Projects/marxan-cloud && cd /mnt/Projects/marxan-cloud && git clone https://github.com/Vizzuality/marxan-cloud`
+
+* `cd /mnt/Projects/marxan-cloud/marxan-cloud && make start-api`
