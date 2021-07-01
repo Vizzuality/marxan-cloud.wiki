@@ -24,6 +24,10 @@ In order to deploy, use `git pull` to pull the latest changes.
 
 ## VM setup notes
 
+* basic packages:
+
+`apt install git tmux make`
+
 * a large disk is mounted as `/mnt`
 
 From `/etc/fstab`:
@@ -36,7 +40,7 @@ From `/etc/fstab`:
 
 * configure Caddy
 
-`/etc/caddy/Caddyfile` is very simple:
+`/etc/caddy/Caddyfile` is very simple; this will automatically provision a Let's Encrypt TLS certificate:
 
 ```
 marxan49.westeurope.cloudapp.azure.com {
@@ -44,7 +48,11 @@ marxan49.westeurope.cloudapp.azure.com {
 }
 ```
 
-* install Docker and Docker compose from docker.com (https://docs.docker.com/compose/install/)
+* install Docker and Docker compose from docker.com:
+
+  * https://docs.docker.com/engine/install/debian/
+  * https://docs.docker.com/engine/install/linux-postinstall/
+  * https://docs.docker.com/compose/install/
 
 * stop Docker, then `mv /var/lib/docker /mnt/var-lib-docker && ln -s /mnt/var-lib-docker /var/lib/docker`, then restart Docker
 
