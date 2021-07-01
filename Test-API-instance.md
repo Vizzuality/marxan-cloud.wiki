@@ -54,8 +54,18 @@ marxan49.westeurope.cloudapp.azure.com {
   * https://docs.docker.com/engine/install/linux-postinstall/
   * https://docs.docker.com/compose/install/
 
-* stop Docker, then `mv /var/lib/docker /mnt/var-lib-docker && ln -s /mnt/var-lib-docker /var/lib/docker`, then restart Docker
+* Move the Docker data folder to the larger disk:
 
-* `mkdir -p /mnt/Projects/marxan-cloud && cd /mnt/Projects/marxan-cloud && git clone https://github.com/Vizzuality/marxan-cloud`
+Stop Docker, then `mv /var/lib/docker /mnt/var-lib-docker && ln -s /mnt/var-lib-docker /var/lib/docker`, then restart Docker
 
-* `cd /mnt/Projects/marxan-cloud/marxan-cloud && make start-api`
+* Clone the Marxan repository:
+
+`mkdir -p /mnt/Projects/marxan-cloud && cd /mnt/Projects/marxan-cloud && git clone https://github.com/Vizzuality/marxan-cloud`
+
+* Start the Marxan services
+
+`cd /mnt/Projects/marxan-cloud/marxan-cloud && make start-api`
+
+* Restore full data from latest dump:
+
+`make restore-dumps`
