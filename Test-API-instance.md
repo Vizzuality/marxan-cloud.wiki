@@ -32,7 +32,9 @@ From `/etc/fstab`:
 /dev/disk/cloud/azure_resource-part1    /mnt    auto    defaults,nofail,comment=cloudconfig     0       2
 ```
 
-* `apt install caddy`
+* install Caddy: https://caddyserver.com/docs/install#debian-ubuntu-raspbian
+
+* configure Caddy
 
 `/etc/caddy/Caddyfile` is very simple:
 
