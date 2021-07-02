@@ -2,7 +2,7 @@ A dev API instance is running on an Azure VM instance.
 
 The instance is accessible [here](https://marxan49.westeurope.cloudapp.azure.com/) and is part of the `Marxan-cloud-subscription` Azure subscription. For access please contact project colleagues.
 
-The test API instance's source is in `/mnt/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
+The test API instance's source is in `/opt/marxan/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
 
 Caddy is used as reverse proxy in front of the API service.
 
@@ -26,21 +26,21 @@ In order to deploy, use `git pull` to pull the latest changes.
 
 * basic packages:
 
-`apt install git tmux make`
+`apt install git tmux make zsh`
 
-* a large disk is mounted as `/mnt`
+* a large disk is mounted as `/opt/marxan`
 
 From `/etc/fstab`:
 
 ```
-/dev/disk/cloud/azure_resource-part1    /mnt    auto    defaults,nofail,comment=cloudconfig     0       2
+PARTUUID="<partition UUID>" /opt/marxan     auto    defaults,nofail 0       2
 ```
 
 * install Caddy: https://caddyserver.com/docs/install#debian-ubuntu-raspbian
 
 * configure Caddy
 
-`/etc/caddy/Caddyfile` is very simple; this will automatically provision a Let's Encrypt TLS certificate:
+`/etc/caddy/Caddyfile` is very simple; this will also automatically provision a Let's Encrypt TLS certificate:
 
 ```
 marxan49.westeurope.cloudapp.azure.com {
@@ -56,15 +56,15 @@ marxan49.westeurope.cloudapp.azure.com {
 
 * Move the Docker data folder to the larger disk:
 
-Stop Docker, then `mv /var/lib/docker /mnt/var-lib-docker && ln -s /mnt/var-lib-docker /var/lib/docker`, then restart Docker
+Stop Docker, then `mv /var/lib/docker /opt/marxan/var-lib-docker && ln -s /opt/marxan/var-lib-docker /var/lib/docker`, then restart Docker
 
 * Clone the Marxan repository:
 
-`mkdir -p /mnt/Projects/marxan-cloud && cd /mnt/Projects/marxan-cloud && git clone https://github.com/Vizzuality/marxan-cloud`
+`mkdir -p /opt/marxan/Projects/marxan-cloud && cd /opt/marxan/Projects/marxan-cloud && git clone https://github.com/Vizzuality/marxan-cloud`
 
 * Start the Marxan services
 
-`cd /mnt/Projects/marxan-cloud/marxan-cloud && make start-api`
+`cd /opt/marxan/Projects/marxan-cloud/marxan-cloud && make start-api`
 
 * Restore full data from latest dump:
 
