@@ -1,5 +1,7 @@
 This is the recommended setup for project team members who may need to connect to database instances on a test VM but don't need full SSH access.
 
+## Setting up access
+
 - `sudo useradd -U -m -s /bin/false <username>`
 - `sudo mkdir -p ~<username>/.ssh`
 - add a public key from the user: `sudo tee -a ~<username>/.ssh/authorized_keys`
@@ -13,3 +15,7 @@ The user should then be able to create SSH tunnels to the internal db instances;
 They can then connect via a PostgreSQL client locally; for example:
 
 `psql -h localhost -p <local port> -U <db user> <database>`
+
+## Revoking access
+
+- `sudo userdel -r -f <username>`
