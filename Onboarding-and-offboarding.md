@@ -27,6 +27,8 @@
 * (tbd) grant access to cloud resources; try to stick to the principle of least privilege and to keep good secret rotation practices
   * Vercel (frontend)
   * Resources on Azure (as needed)
+  * SSH with shell access to test VMs
+  * SSH without shell access (to tunnel VM ports locally) to test VMs
   * etc.
 
 ## Offboarding
