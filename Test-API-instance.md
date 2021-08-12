@@ -26,7 +26,7 @@ In order to deploy, use `git pull` to pull the latest changes.
 
 * basic packages:
 
-`apt install git tmux make zsh`
+`apt install git tmux make zsh btrfs-progs`
 
 * a large disk is mounted as `/opt/marxan`
 
