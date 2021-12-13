@@ -10,8 +10,9 @@
   * science behind the project (Tamara)
   * data models, data pipelines, geoprocessing (Alicia)
   * getting started (Andrea)
-  * backend architecture (Kamil, Andrea, Tiago)
-  * backend codebase walkthrough (Kamil, Andrea)
+  * (backend devs) backend architecture (Kamil, Andrea, Tiago)
+  * (backend devs) backend codebase walkthrough (Kamil, Andrea)
+  * (backend devs) development process (requirements -> HLD -> LLD -> abstractions -> tasks)
 
 * point to relevant resources
   * google drive project folder
