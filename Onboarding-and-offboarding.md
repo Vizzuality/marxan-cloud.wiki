@@ -2,10 +2,16 @@
 
 ### Intro to project
 
-* onboarding meeting
-  * project aims, goals and scope
-  * where to find resources and documentation
-  * who is who (client side)
+* onboarding meeting(s)
+  * project aims, goals and scope (Clara)
+  * walkthrough/demo of the platform (Clara)
+  * where to find resources and documentation (Clara)
+  * who is who (client side) (Clara)
+  * science behind the project (Tamara)
+  * data models, data pipelines, geoprocessing (Alicia)
+  * getting started (Andrea)
+  * backend architecture (Kamil, Andrea, Tiago)
+  * backend codebase walkthrough (Kamil, Andrea)
 
 * point to relevant resources
   * google drive project folder
@@ -19,6 +25,7 @@
 * grant access to Shared-Marxan Cloud LastPass folder (check if we need to restrict sharing to a subset of secrets for external devs)
 * invite to [#marxan](https://vizzuality.slack.com/archives/C014PSZ3B7G) channel
 * invite to [#marxan-dev](https://vizzuality.slack.com/archives/C01G7PRQB96) channel
+* (backend devs) invite to [#marxan-dev-backend](https://vizzuality.slack.com/archives/C02MUL8F3AM) channel
 * add to shared calendar
 * invite to ritual meetings
 * (if relevant) invite to stand ups/regular meetings with client
