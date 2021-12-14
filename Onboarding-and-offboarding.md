@@ -30,7 +30,7 @@
 * add to shared calendar
 * invite to ritual meetings
 * (if relevant) invite to stand ups/regular meetings with client
-* invite to [Pivotal Tracker project](https://www.pivotaltracker.com/n/projects/2458429)
+* invite to [Jira project](https://vizzuality.atlassian.net/browse/MARXAN)
 * invite to [Basecamp project](https://basecamp.com/1756858/projects/17536370)
 * (tbd) grant access to cloud resources; try to stick to the principle of least privilege and to keep good secret rotation practices
   * Vercel (frontend)
