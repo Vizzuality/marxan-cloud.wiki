@@ -7,12 +7,12 @@
   * walkthrough/demo of the platform (Clara)
   * where to find resources and documentation (Clara)
   * who is who (client side) (Clara)
-  * science behind the project (Tamara)
+  * science behind the project (Alicia)
   * data models, data pipelines, geoprocessing (Alicia)
   * getting started (Andrea)
-  * (backend devs) backend architecture (Kamil, Andrea, Tiago)
-  * (backend devs) backend codebase walkthrough (Kamil, Andrea)
-  * (backend devs) development process (requirements -> HLD -> LLD -> abstractions -> tasks)
+  * (backend devs) backend architecture (Andrea)
+  * (backend devs) backend codebase walkthrough (Andrea)
+  * (backend devs) development process: requirements -> HLD -> LLD -> abstractions -> tasks (Andrea)
 
 * point to relevant resources
   * google drive project folder
