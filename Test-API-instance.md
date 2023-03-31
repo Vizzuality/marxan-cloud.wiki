@@ -1,9 +1,16 @@
 During active development, we may use a dev API instance running on an Azure VM instance.
 
+We used to name these VMs as `marxanXY` where `XY` was a number (fully made up, except when we spun up a 64-cores VM for load testing and we called it `marxan64`) during the first phase of development - we can stick to the same convention.
+
 We create the VM via a CLI command such as:
 
 ```
-az vm create -n marxanXY -g test --image debian --public-ip-address-dns-name marxanXY --data-disk-sizes-gb 1000 --size Standard_D8d_v5 --generate-ssh-keys
+az vm create -n marxanXY -g <resource_group> \
+  --image debian \
+  --public-ip-address-dns-name marxanXY \
+  --data-disk-sizes-gb 1000 \
+  --size Standard_D8d_v5 \
+  --generate-ssh-keys
 ```
 
 The test API instance's source is in `/opt/marxan/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
@@ -12,7 +19,7 @@ Caddy is used as reverse proxy in front of the API service.
 
 To access from command-line:
 ```bash
-ssh azureuser@marxan49.westeurope.cloudapp.azure.com
+ssh azureuser@marxanXY.westeurope.cloudapp.azure.com
 
 # We keep a tmux session open with the docker-compose client that is used to run this project
 # List tmux sessions - if they aren't named you may need to attach to one and check if it's the right one
