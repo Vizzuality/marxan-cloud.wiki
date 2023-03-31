@@ -7,6 +7,7 @@ We create the VM via a CLI command such as:
 ```
 az vm create -n marxanXY -g <resource_group> \
   --image debian \
+  --location <location> \
   --public-ip-address-dns-name marxanXY \
   --data-disk-sizes-gb 1000 \
   --size Standard_D8d_v5 \
