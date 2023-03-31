@@ -1,6 +1,10 @@
-A dev API instance is running on an Azure VM instance.
+During active development, we may use a dev API instance running on an Azure VM instance.
 
-The instance is accessible [here](https://marxan49.westeurope.cloudapp.azure.com/), alongside its [companion OpenAPI documentation](https://marxan49.westeurope.cloudapp.azure.com/), and is part of the `Marxan-cloud-subscription` Azure subscription. For access please contact project colleagues.
+We create the VM via a CLI command such as:
+
+```
+az vm create -n marxanXY -g test --image debian --public-ip-address-dns-name marxanXY --data-disk-sizes-gb 1000 --size Standard_D8d_v5 --generate-ssh-keys
+```
 
 The test API instance's source is in `/opt/marxan/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
 
