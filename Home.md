@@ -8,8 +8,8 @@ Remember, this wiki is a normal git repo which can be cloned and edited locally 
 Project:
 * [Onboarding and offboarding](Onboarding-and-offboarding)
 
-Api:
-* [Databases migrations](https://github.com/Vizzuality/marxan-cloud/wiki/API:-Databases-migrations)
-* [Test instances](Test-API-instance)
+API:
+* [Databases migrations](PI:-Databases-migrations)
+* [Development instances](API---development-instancese)
 
 Data:
