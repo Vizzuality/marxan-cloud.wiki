@@ -11,6 +11,7 @@ az vm create \
   -n marxanXY \
   -g <resource_group> \
   --image Ubuntu2204 \
+  --admin-username azureuser \
   --public-ip-address-dns-name marxanXY \
   --size Standard_D8d_v5 \
   --generate-ssh-keys \
@@ -20,7 +21,7 @@ az vm create \
   --tags Project=Marxan Environment=DEV OwnedBy=Vizzuality
 ```
 
-Please remember to check with the owners of the Azure tenant: resource allocation/costs, resource group and subscription to use, tags, etc.
+Please remember to check about resource allocation/costs, resource group and subscription to use, tags, etc. with the owners of the Azure tenant under which the VM is being created.
 
 The test API instance's source is in `/opt/marxan/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
 
