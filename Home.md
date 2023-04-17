@@ -9,7 +9,7 @@ Project:
 * [Onboarding and offboarding](Onboarding-and-offboarding)
 
 API:
-* [Databases migrations](PI:-Databases-migrations)
-* [Development instances](API---development-instancese)
+* [Database migrations](API---Databases-migrations)
+* [Development instances](API---development-instances)
 
 Data:
