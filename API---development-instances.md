@@ -2,17 +2,25 @@ During active development, we may use a dev API instance running on an Azure VM 
 
 We used to name these VMs as `marxanXY` where `XY` was a number (fully made up, except when we spun up a 64-cores VM for load testing and we called it `marxan64`) during the first phase of development - we can stick to the same convention.
 
-We create the VM via a CLI command such as:
+We create the VM via a CLI command such as the one below.
+
+The specific CLI options in the example below have been verified with the `azure-cli=2.47.0-1~bullseye` version of the `azure-cli` APT package for Debian: handling of CLI options related to OS images has changed recently and older versions of the `azure-cli` tool may require tweaks to the suggested CLI command.
 
 ```
-az vm create -n marxanXY -g <resource_group> \
-  --image debian \
-  --location <location> \
+az vm create \
+  -n marxanXY \
+  -g <resource_group> \
+  --image Ubuntu2204 \
   --public-ip-address-dns-name marxanXY \
-  --data-disk-sizes-gb 1000 \
   --size Standard_D8d_v5 \
-  --generate-ssh-keys
+  --generate-ssh-keys \
+  --location <location> \
+  --data-disk-sizes-gb 1000 \
+  --data-disk-delete-option Delete \
+  --tags Project=Marxan Environment=DEV OwnedBy=Vizzuality
 ```
+
+Please remember to check with the owners of the Azure tenant: resource allocation/costs, resource group and subscription to use, tags, etc.
 
 The test API instance's source is in `/opt/marxan/Projects/marxan-cloud/marxan-cloud` and we run it via docker compose (`make start-api` from the project root) .
 
