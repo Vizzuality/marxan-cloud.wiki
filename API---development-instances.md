@@ -29,7 +29,7 @@ Caddy is used as reverse proxy in front of the API service.
 
 To access from command-line:
 ```bash
-ssh azureuser@marxanXY.westeurope.cloudapp.azure.com
+ssh azureuser@marxanXY.<azurelocation>.cloudapp.azure.com
 
 # We keep a tmux session open with the docker-compose client that is used to run this project
 # List tmux sessions - if they aren't named you may need to attach to one and check if it's the right one
@@ -64,16 +64,15 @@ PARTUUID="<partition UUID>" /opt/marxan     auto    defaults,nofail 0       2
 `/etc/caddy/Caddyfile` is very simple; this will also automatically provision a Let's Encrypt TLS certificate:
 
 ```
-marxan49.westeurope.cloudapp.azure.com {
+marxanXY.<azurelocation>.cloudapp.azure.com {
   reverse_proxy localhost:3030
 }
 ```
 
-* install Docker and Docker compose from docker.com:
+* install Docker and the Compose plugin from docker.com:
 
   * https://docs.docker.com/engine/install/debian/
   * https://docs.docker.com/engine/install/linux-postinstall/
-  * https://docs.docker.com/compose/install/
 
 * Move the Docker data folder to the larger disk:
 
